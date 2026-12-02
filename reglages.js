@@ -6,7 +6,7 @@ window.SHINYBOX = {
 
   // Lien de réponse Google Forms. Les identifiants entry.* activent le préremplissage.
   formulaireGoogle: "",
-  champsGoogle: { prenom: "", nom: "", email: "", telephone: "", type: "", date: "", participants: "" },
+  champsGoogle: { prenom: "", nom: "", email: "", telephone: "", type: "", date: "", lieu: "", participants: "", forfait: "", animateurs: "" },
 
   // Un lien YouTube permet de proposer la vidéo sur YouTube. Par défaut, lecture locale.
   videoYoutube: "",

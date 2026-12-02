@@ -10,11 +10,11 @@
   <link rel="canonical" href="https://www.shinybox.fr/">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/icone.png" type="image/png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=reservation-2">
   <script src="reglages.js" defer></script>
   <script src="assets/qrcode.js" defer></script>
   <script src="fiche-contact.js" defer></script>
-  <script src="site.js" defer></script>
+  <script src="site.js?v=reservation-2" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -36,8 +36,8 @@
 <main id="contenu">
  <section class="hero" id="accueil" aria-labelledby="titre-page">
   
+  <div class="hero-invite"><h1 id="titre-page"><span class="sr">Shinybox · </span>Location de photobooth <span>à Paris et en Île-de-France</span></h1><p>Rendez votre évènement inoubliable !</p><a href="#reservation">Demander un devis</a></div>
   <img class="hero-art" src="assets/accueil-fleuri.webp" alt="La borne Shinybox au milieu d’une couronne de fleurs, devant les lettres SHINY BOX." width="986" height="1011" fetchpriority="high">
-  <div class="hero-invite"><h1 id="titre-page"><span class="sr">Shinybox · </span>Location de photobooth <span>à Paris et en Île-de-France</span></h1><p>Rendez votre évènement inoubliable !</p><a href="#reservation">Demandez votre devis</a></div>
  </section>
  <section id="presentation" aria-labelledby="presentation-titre">
   <img class="picto" src="assets/pictogramme.webp" alt="" width="69" height="125">
@@ -107,9 +107,15 @@
    <label>Téléphone <span class="optional">(facultatif)</span><input name="telephone" type="tel" autocomplete="tel" inputmode="tel" maxlength="36"></label>
    <label>Type d'évènement *<span class="select-wrap"><select name="type" required><option value="" selected disabled>Choisissez une option</option><option>Séminaire d'entreprise</option><option>Team building</option><option>Vernissage</option><option>Mariage</option><option>Baptême</option><option>Anniversaire</option><option>EVJF</option><option>Autre</option></select></span></label>
    <label>Date de l'évènement *<span class="date-wrap"><input name="date" type="date" required></span></label>
-   <label>Nombre de participants *<input name="participants" type="number" inputmode="numeric" min="1" step="1" required></label>
+   <label>Lieu de l’évènement (ville et salle ou adresse) *<input name="lieu" type="text" maxlength="250" pattern=".*\S.*" placeholder="Ex. Paris 12e, Pavillon de Gravelle" required></label>
+   <label>Nombre de participants *<span class="select-wrap"><select name="participants" required><option value="" selected disabled>Choisissez un nombre</option><option>25</option><option>50</option><option>75</option><option>100</option><option>150</option><option>200</option><option>250</option><option>300</option><option>400</option><option>500</option><option value="autre">Autre nombre</option></select></span></label>
+   <label hidden>Nombre exact de participants *<input name="participantsExact" type="number" inputmode="numeric" min="1" step="1" disabled></label>
+   <label>Forfait d’impression *<span class="select-wrap"><select name="forfait" required><option value="" selected disabled>Choisissez votre forfait</option><option>400 impressions</option><option>Impressions illimitées</option></select></span></label>
+   <label>Combien d’animateurs souhaitez-vous ? *<span class="select-wrap"><select name="animateurs" required><option value="" selected disabled>Choisissez un nombre</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option value="autre">Autre nombre</option></select></span></label>
+   <label hidden>Nombre exact d’animateurs *<input name="animateursExact" type="number" inputmode="numeric" min="0" step="1" disabled></label>
    <p class="notice-donnees">Les champs marqués d’un * servent à préparer votre devis. Vous pouvez laisser votre numéro si vous souhaitez être rappelé. <a href="#politique-de-confidentialite">Utilisation de vos données</a></p>
-   <button type="submit" class="envoyer">Envoyer</button>
+   <div class="envois-devis"><button type="submit" class="envoyer" id="devis-principal">Préparer l’e-mail</button><button type="submit" class="envoyer" id="devis-whatsapp" value="whatsapp" hidden>Ouvrir WhatsApp</button></div>
+   <p class="notice-donnees" id="confirmation-canal">Votre demande est préremplie. Confirmez son envoi dans votre messagerie.</p>
   </form>
   <div id="form-externe" hidden><a class="envoyer" target="_blank" rel="noopener">Ouvrir le formulaire de réservation</a></div>
   <div id="suite-demande" class="suite" role="status" hidden><p></p><a class="alternative" href="#">Continuer sur WhatsApp</a></div>
@@ -162,7 +168,7 @@
  <article id="politique-de-confidentialite" hidden>
   <h1 tabindex="-1">Politique de confidentialité</h1>
   <h2>Qui traite votre demande&nbsp;?</h2><p>AZ Consulting, éditeur de Shinybox, est responsable du traitement des demandes reçues par cette vitrine. Son adresse est 101 rue Victor Hugo, 92300 Levallois-Perret. Notre contact pour vos données est <a data-email-public href="mailto:info@shinybox.fr">info@shinybox.fr</a>.</p>
-  <h2>Les informations que vous confiez</h2><p>Nous utilisons votre prénom, votre nom, votre e-mail, le type et la date de l’évènement, ainsi que le nombre de participants pour vérifier la disponibilité et établir un devis. Le formulaire demande ces renseignements pour préparer votre demande. Le téléphone est facultatif et nous permet de vous rappeler. Par message libre, vous choisissez les renseignements complémentaires utiles.</p>
+  <h2>Les informations que vous confiez</h2><p>Nous utilisons votre prénom, votre nom, votre e-mail, le type, la date et le lieu de l’évènement, le nombre de participants, le forfait d’impression et le nombre d’animateurs souhaité pour vérifier la disponibilité et établir un devis. Le formulaire demande ces renseignements pour préparer votre demande. Le téléphone est facultatif et nous permet de vous rappeler. Par message libre, vous choisissez les renseignements complémentaires utiles.</p>
   <h2>À quelles fins&nbsp;?</h2><p>Pour un particulier, préparer le devis relève des démarches précontractuelles que vous demandez. Lorsque vous acceptez une offre, nous utilisons les informations nécessaires à son exécution. Si vous représentez un organisme, nous traitons vos coordonnées professionnelles pour répondre à sa demande, au titre de notre intérêt légitime à gérer ces échanges. La tenue des pièces comptables relève d’une obligation légale.</p>
   <h2>Transmission et destinataires</h2><p>La saisie reste dans la page jusqu’au choix d’un canal. Pour l’e-mail, le site prépare un brouillon à envoyer depuis votre messagerie. Pour WhatsApp ou Google Forms, poursuivre vers le service peut déjà lui transmettre les informations préremplies. Vous confirmez ensuite l’envoi dans le service choisi. L’équipe chargée de votre demande et les prestataires techniques concernés peuvent traiter les données nécessaires.</p>
   <p>Ces fournisseurs peuvent traiter certaines données hors de l’Espace économique européen, selon leurs services et les garanties qu’ils décrivent. Vous pouvez consulter la <a href="https://www.whatsapp.com/legal/privacy-policy-eea" rel="external">politique de WhatsApp</a> et la <a href="https://policies.google.com/privacy?hl=fr" rel="external">politique de Google</a>. Le QR de contact contient uniquement les coordonnées publiques de Shinybox.</p>

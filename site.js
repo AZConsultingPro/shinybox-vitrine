@@ -113,7 +113,7 @@
     google.hostname === "forms.gle" ||
     (google.hostname === "docs.google.com" && /^\/forms\/(?:u\/\d+\/)?d\/(?:e\/)?[\w-]+\/viewform\/?$/.test(google.pathname))
   ) ? google : null;
-  const fields = ["prenom", "nom", "email", "type", "date", "participants"];
+  const fields = ["prenom", "nom", "email", "type", "date", "lieu", "participants", "forfait", "animateurs"];
   const usePrefill = googleForm?.hostname === "docs.google.com" &&
     fields.every(field => /^entry\.\d+$/.test(config.champsGoogle?.[field]));
   const form = byId("demande");
@@ -126,12 +126,37 @@
     external.hidden = false;
     external.querySelector("a").href = googleForm.href;
   }
+  const countFields = ["participants", "animateurs"];
+  for (const name of countFields) {
+    const select = form.elements[name];
+    const exact = form.elements[name + "Exact"];
+    const sync = () => {
+      const custom = select.value === "autre";
+      exact.disabled = !custom;
+      exact.required = custom;
+      exact.closest("label").hidden = !custom;
+    };
+    select.addEventListener("change", sync);
+    sync();
+    window.addEventListener("pageshow", sync);
+  }
+  byId("devis-whatsapp").hidden = usePrefill || !email || !hasWhatsapp;
+  if (usePrefill) {
+    byId("devis-principal").textContent = "Continuer dans Google Forms";
+    byId("confirmation-canal").textContent = "Relisez et envoyez votre demande dans Google Forms.";
+  } else if (!email && hasWhatsapp) {
+    byId("devis-principal").textContent = "Ouvrir WhatsApp";
+  }
   const feedback = byId("suite-demande");
   form.addEventListener("input", () => { feedback.hidden = true; });
   form.addEventListener("submit", event => {
     event.preventDefault();
     if (!form.reportValidity()) return;
     const values = new FormData(form);
+    for (const name of countFields) {
+      if (values.get(name) === "autre") values.set(name, values.get(name + "Exact"));
+    }
+    const viaWhatsapp = hasWhatsapp && event.submitter?.value === "whatsapp";
     let nextUrl;
     let info;
     const message = [
@@ -141,7 +166,10 @@
       ...(values.get("telephone")?.trim() ? ["Téléphone : " + values.get("telephone").trim()] : []),
       "Type d’évènement : " + values.get("type"),
       "Date de l’évènement : " + values.get("date").split("-").reverse().join("/"),
-      "Nombre de participants : " + values.get("participants")
+      "Lieu de l’évènement : " + values.get("lieu").trim(),
+      "Nombre de participants : " + values.get("participants"),
+      "Forfait d’impression : " + values.get("forfait"),
+      "Nombre d’animateurs : " + values.get("animateurs")
     ].join("\n");
     if (usePrefill) {
       const url = new URL(googleForm);
@@ -152,7 +180,7 @@
       }
       nextUrl = url.href;
       info = "Relisez votre demande dans Google Forms, puis validez l’envoi.";
-    } else if (email) {
+    } else if (email && !viaWhatsapp) {
       nextUrl = mailLink(message, "Demande de réservation Shinybox");
       info = "Confirmez l’envoi du brouillon dans votre messagerie.";
     } else if (hasWhatsapp) {
@@ -164,7 +192,7 @@
     feedback.hidden = false;
     feedback.querySelector("p").textContent = info;
     const alternative = feedback.querySelector("a");
-    alternative.hidden = !hasWhatsapp || !email || Boolean(usePrefill);
+    alternative.hidden = !hasWhatsapp || !email || Boolean(usePrefill) || viaWhatsapp;
     if (!alternative.hidden) {
       alternative.href = whatsappLink(message);
       alternative.target = "_blank";
