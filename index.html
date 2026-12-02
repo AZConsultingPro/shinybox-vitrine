@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#8116a8">
+  <title>Shinybox | Location de photobooth à Paris et en Île-de-France</title>
+  <meta name="description" content="Shinybox livre et installe votre borne photo pour un mariage, une fête ou un événement professionnel. Découvrez les tirages personnalisés et demandez votre réservation.">
+  <meta property="og:title" content="Shinybox | Location de photobooth">
+  <link rel="canonical" href="https://www.shinybox.fr/">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/icone.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <script src="reglages.js" defer></script>
+  <script src="assets/qrcode.js" defer></script>
+  <script src="fiche-contact.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
+ <symbol id="bulle" viewBox="0 0 28 28"><path fill="currentColor" d="M14 1.5C6.8 1.5 1.3 6.8 1.3 13.6c0 2.1.6 4.1 1.6 5.9L1 26.4l7-1.6c1.9 1 3.9 1.4 6 1.4 7.1 0 12.9-5.4 12.9-12.6S21.2 1.5 14 1.5Z"/><path d="M9.6 11.1h9.2m-9.2 4h8" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round"/></symbol>
+ <symbol id="wapp" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M21.4 11.7a9.4 9.4 0 0 1-13.9 8.2l-4.8 1.3 1.3-4.6A9.4 9.4 0 1 1 21.4 11.7Z"/><path fill="currentColor" d="m8.2 6.2 1-.1c.3 0 .4.2.5.5l1.1 2.2c.1.3 0 .5-.2.7l-.7.9c.8 1.6 2.1 2.8 3.9 3.6l1-1.2c.2-.2.4-.4.7-.2l2.4 1.2c.2.1.3.3.2.6-.1 1.6-1 2.5-2.9 2.3-2.3-.2-5.1-2-6.8-4C6.6 10.6 6.3 8 7.3 6.7c.2-.3.6-.5.9-.5Z"/></symbol>
+ <symbol id="joindre" viewBox="0 0 24 24"><path d="m8.5 13.5 7-7a2.2 2.2 0 0 1 3.2 3.1l-9.1 9a4.1 4.1 0 0 1-5.8-5.8l10-10a5.3 5.3 0 0 1 7.5 7.5l-9.6 9.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.2"/></symbol>
+ <symbol id="sourire" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="10"/><path d="M7 14q5 6 10 0"/></g><g fill="currentColor"><circle cx="8.5" cy="9" r="1"/><circle cx="15.5" cy="9" r="1"/></g></symbol>
+</svg>
+<header class="mast">
+ <div class="mast-inner">
+  <a class="brand" href="#accueil" aria-label="Shinybox, accueil"><img src="assets/signature.webp" alt="Shinybox"></a>
+  <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navigation"><span></span><span></span><span></span></button>
+  <nav id="navigation" aria-label="Navigation principale">
+   <a href="#accueil">Accueil</a><a href="#offre">Notre offre</a><a href="#confiance">Ils nous font confiance</a><a href="#reservation">Réserver votre Shinybox</a>
+  </nav>
+ </div>
+</header>
+<main id="contenu">
+ <section class="hero" id="accueil" aria-labelledby="titre-page">
+  
+  <img class="hero-art" src="assets/accueil-fleuri.webp" alt="La borne Shinybox au milieu d’une couronne de fleurs, devant les lettres SHINY BOX." width="986" height="1011" fetchpriority="high">
+  <div class="hero-invite"><h1 id="titre-page"><span class="sr">Shinybox · </span>Location de photobooth <span>à Paris et en Île-de-France</span></h1><p>Rendez votre évènement inoubliable !</p><a href="#reservation">Demandez votre devis</a></div>
+ </section>
+ <section id="presentation" aria-labelledby="presentation-titre">
+  <img class="picto" src="assets/pictogramme.webp" alt="" width="69" height="125">
+  <h2 class="section-title intro-title" id="presentation-titre"><span class="signature"><img src="assets/signature.webp" alt="Shinybox"><sup>®</sup></span><span>Qu'est-ce que c'est&nbsp;?</span></h2>
+  <div class="player" id="lecteur">
+   <video id="film" controls playsinline preload="none" width="960" height="540" aria-label="Présentation Shinybox"><source src="assets/presentation.mp4" type="video/mp4"></video>
+   <button id="lire-film" type="button" aria-label="Lire la vidéo de présentation Shinybox"><span class="play-circle"></span><span class="watermark">shinybox.fr</span></button>
+  </div>
+  <a id="youtube-externe" class="video-externe" target="_blank" rel="noopener noreferrer" hidden>Voir le film original sur YouTube</a>
+  <div class="wide experience">
+   <div class="experience-top">
+    <img class="dessin-borne" src="assets/illustration-borne.webp" alt="Un groupe d’invités prend la pose devant la borne.">
+    <div class="rich intro-copy">
+     <h3>✨ Sublimez vos évènements ✨</h3>
+     <p>La <em>Shinybox</em> est une borne photo automatique que nous livrons et installons sur le lieu de vos évènements.</p>
+     <p>Vos invités peuvent&nbsp;:</p>
+     <ul><li>immortaliser le moment et garder un <em>souvenir</em> matériel</li><li>partager et donner de la <em>visibilité</em> à vos évènements sur les réseaux</li></ul>
+    </div>
+   </div>
+   <div class="experience-bottom">
+    <div class="rich autonomy-copy">
+     <h3>✨ Vos invités s'amusent en toute autonomie ✨</h3>
+     <p>Une fois installée, vos invités utilisent la <em>Shinybox</em> à volonté.</p>
+     <p>Les photos peuvent être&nbsp;:</p>
+     <ul><li>imprimées instantanément sur <em>papier glacé</em></li><li>envoyées par <em>mail</em></li><li>téléchargées par <em>QR Code</em> depuis un smartphone</li></ul>
+     <p>Papier photo, marque-pages souvenir, boomerang ou GIF, les options de personnalisation aux couleurs de votre évènement sont nombreuses.</p>
+    </div>
+    <div class="souvenirs"><img class="social" src="assets/reseaux.webp" alt="LinkedIn, Twitter, Instagram, Snapchat, TikTok et Facebook"><img class="dessin-invites" src="assets/illustration-souvenirs.webp" alt="Des invités déguisés et leur bandelette de photos."></div>
+   </div>
+  </div>
+ </section>
+ <section class="services" id="offre" aria-labelledby="offre-titre">
+  <img class="picto" src="assets/pictogramme.webp" alt="" width="69" height="125">
+  <h2 class="section-title services-title" id="offre-titre"><span>Les services</span><span class="signature"><img src="assets/signature.webp" alt="Shinybox"><sup>®</sup></span></h2>
+  <div class="wide">
+   <div class="service-row">
+    <div class="print-frame"><img class="print" src="assets/tirage.webp" alt="Tirage personnalisé du mariage de Clémentine et Alexandre."></div>
+    <div class="rich installation"><h3>Livraison, montage &amp; animation</h3><p>Le service comprend&nbsp;:</p>
+     <ul><li>la livraison de la <em>Shinybox</em> sur le lieu de votre choix</li><li>le montage/démontage</li><li>l'animation du stand</li></ul>
+     <p>Ponctualité, fiabilité, adaptabilité&nbsp;: vous serez complètement déchargés. Profitez pleinement de vos invités, nous nous occupons de faire briller votre évènement.</p>
+    </div>
+   </div>
+   <div class="custom-row">
+    <div class="rich custom"><h3>✨ Une offre sur-mesure ! ✨</h3><p>Contactez-nous pour personnaliser votre évènement&nbsp;:</p>
+     <ul><li><em>Création</em>&nbsp;: construisez avec notre graphiste l'identité visuelle qui apparaîtra sur les cadres photo de votre évènement.</li><li><em>Décor et accessoires</em>&nbsp;: libérez votre créativité pour concevoir la mise en scène de vos photos</li></ul>
+     <p>Vous pouvez également intégrer des filtres à vos photographies.</p>
+    </div>
+    <div class="strip-frame"><img class="strip" src="assets/bandelette.webp" alt="Bandelette souvenir de mariage avec trois photographies."></div>
+   </div>
+  </div>
+ </section>
+ <div class="galerie"><img src="assets/chateau.webp" width="1920" height="1080" alt="Souvenirs de fêtes et de réceptions, du château aux quais de Seine."></div>
+ <section id="confiance" aria-labelledby="confiance-titre">
+  <h2 class="section-title confiance-title" id="confiance-titre"><span class="signature"><img src="assets/signature.webp" alt="Shinybox"><sup>®</sup></span><span>Fait briller leurs évènements</span></h2>
+  <div class="temoignages" aria-label="Témoignages clients" aria-roledescription="carrousel">
+   <figure aria-live="polite"><blockquote id="citation">« Le photobooth permet d'immortaliser un moment et de le rendre unique »</blockquote><figcaption id="auteur">Utchal Marma, Commercial</figcaption></figure>
+   <div class="dots" aria-label="Choisir un témoignage"><button aria-label="Témoignage 1" aria-pressed="true"></button><button aria-label="Témoignage 2" aria-pressed="false"></button><button aria-label="Témoignage 3" aria-pressed="false"></button></div>
+  </div>
+  <div class="logos" aria-label="Ils nous font confiance"><img class="brinks" src="assets/brinks.webp" alt="Brink’s"><img class="fff" src="assets/fff.webp" alt="Fédération française de football"><img class="microsoft" src="assets/microsoft.webp" alt="Microsoft"><img class="banque" src="assets/banque-populaire.webp" alt="Banque Populaire"><img class="ap" src="assets/administration-penitentiaire.webp" alt="Administration pénitentiaire"></div>
+  <div class="logos nouveaux-logos" aria-label="Autres clients de Shinybox"><img src="assets/credit-mutuel.svg" alt="Crédit Mutuel" class="credit-mutuel"><img src="assets/hermes.svg" alt="Hermès" class="hermes"><img src="assets/police-nationale.svg" alt="Police nationale" class="police-nationale"><img src="assets/kpmg.svg" alt="KPMG" class="kpmg"></div>
+ </section>
+ <section class="reservation" id="reservation" aria-labelledby="reservation-titre">
+  <h2 id="reservation-titre">Réservez votre <span class="signature"><img src="assets/signature.webp" alt="Shinybox"><sup>®</sup></span></h2>
+  <form id="demande">
+   <div class="noms"><label>Prénom *<input name="prenom" autocomplete="given-name" required maxlength="80"></label><label>Nom de famille *<input name="nom" autocomplete="family-name" required maxlength="100"></label></div>
+   <label>E-mail *<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+   <label>Téléphone <span class="optional">(facultatif)</span><input name="telephone" type="tel" autocomplete="tel" inputmode="tel" maxlength="36"></label>
+   <label>Type d'évènement *<span class="select-wrap"><select name="type" required><option value="" selected disabled>Choisissez une option</option><option>Séminaire d'entreprise</option><option>Team building</option><option>Vernissage</option><option>Mariage</option><option>Baptême</option><option>Anniversaire</option><option>EVJF</option><option>Autre</option></select></span></label>
+   <label>Date de l'évènement *<span class="date-wrap"><input name="date" type="date" required></span></label>
+   <label>Nombre de participants *<input name="participants" type="number" inputmode="numeric" min="1" step="1" required></label>
+   <p class="notice-donnees">Les champs marqués d’un * servent à préparer votre devis. Vous pouvez laisser votre numéro si vous souhaitez être rappelé. <a href="#politique-de-confidentialite">Utilisation de vos données</a></p>
+   <button type="submit" class="envoyer">Envoyer</button>
+  </form>
+  <div id="form-externe" hidden><a class="envoyer" target="_blank" rel="noopener">Ouvrir le formulaire de réservation</a></div>
+  <div id="suite-demande" class="suite" role="status" hidden><p></p><a class="alternative" href="#">Continuer sur WhatsApp</a></div>
+  <noscript>Pour réserver, écrivez à <a href="mailto:info@shinybox.fr">info@shinybox.fr</a>.</noscript>
+ </section>
+ <section class="carte-contact" aria-labelledby="fiche-titre">
+  <img id="qr-contact" width="248" height="248" src="assets/Shinybox_QR_contact.png" alt="QR code pour enregistrer la fiche contact Shinybox">
+  <div><h2 id="fiche-titre">Gardez notre contact</h2>
+   <p>Shinybox · Location de photobooth<br>Paris et Île-de-France</p>
+   <a class="telephone-fiche" data-tel-public href="tel:+33629211905">06 29 21 19 05</a>
+   <p class="mode-fiche">Scannez le QR code ou enregistrez la fiche sur votre téléphone.</p>
+   <a class="envoyer" id="sauver-fiche" href="assets/Shinybox.vcf" download="Shinybox.vcf">Enregistrer le contact</a>
+   <a class="qr-telechargement" id="sauver-qr" href="assets/Shinybox_QR_contact.png" download="Shinybox_QR_contact.png">Télécharger le QR code</a>
+  </div>
+ </section>
+</main>
+<main id="informations" hidden>
+ <img class="fleur-legale" src="assets/coquelicot.webp" width="156" height="155" alt="">
+ <article id="termes-et-conditions" hidden>
+  <h1 tabindex="-1">Termes et conditions</h1>
+  <h2>Demander un devis</h2>
+  <p>Shinybox propose la location de bornes photo pour les évènements privés et professionnels à Paris et en Île-de-France. Le formulaire, le téléphone, l’e-mail et WhatsApp permettent de nous préciser votre projet. Votre demande est gratuite et sans engagement. L’envoi du formulaire ne réserve aucune date.</p>
+  <h2>Confirmer une prestation</h2>
+  <p>Nous vérifions la disponibilité et vous adressons un devis personnalisé. Celui-ci précise notamment la date, le lieu, les horaires, les options, la quantité de tirages, le prix et les modalités de règlement. Prenez connaissance du devis et de ses conditions avant de l’accepter. La réservation devient ferme dans les conditions indiquées sur le devis.</p>
+  <h2>Préparer ou modifier votre évènement</h2>
+  <p>Indiquez-nous les conditions d’accès et les contraintes du lieu pour organiser la livraison, l’installation et la reprise de la borne. Si vous souhaitez reporter, modifier ou annuler la prestation, contactez-nous dès que possible en rappelant la référence du devis. Les conditions acceptées pour votre prestation et les droits que vous accorde la loi s’appliquent.</p>
+  <h2>Poser une question ou faire une réclamation</h2>
+  <p>Écrivez à <a data-email-public href="mailto:info@shinybox.fr">info@shinybox.fr</a> en indiquant votre nom, la date de l’évènement, la référence du devis si vous l’avez et la réponse attendue. Vous pouvez aussi écrire à AZ Consulting, 101 rue Victor Hugo, 92300 Levallois-Perret.</p>
+  <p>Si vous avez réservé à titre personnel et qu’une réclamation écrite reste sans solution, vous pouvez recourir gratuitement à la médiation de la consommation. Les coordonnées de l’organisme compétent figurent dans la rubrique <a href="#mentions-legales">Mentions légales</a> dès la mise en place de la convention.</p>
+ </article>
+ <article id="politique-de-cookies" hidden>
+  <h1 tabindex="-1">Politique de cookies</h1>
+  <h2>Lorsque vous visitez le site</h2>
+  <p>Cette vitrine charge ses images, ses polices, son QR code et sa vidéo de présentation depuis ses propres fichiers. Elle n’installe ni outil publicitaire ni outil de mesure d’audience et ne conserve pas votre saisie dans le stockage local de votre navigateur.</p>
+  <h2>Lorsque vous choisissez un service externe</h2>
+  <p>Le bouton WhatsApp ouvre une conversation sur le service WhatsApp. Si une vidéo YouTube ou un formulaire Google est proposé, le service concerné s’ouvre uniquement après votre clic. Le service externe applique alors ses propres règles de confidentialité et peut utiliser ses propres traceurs.</p>
+  <h2>Vos choix</h2>
+  <p>Vous pouvez consulter la présentation locale, enregistrer la fiche contact ou téléphoner directement. Pour les services externes, vous pouvez gérer les traceurs dans leurs paramètres et dans votre navigateur.</p>
+ </article>
+ <article id="mentions-legales" hidden>
+  <h1 tabindex="-1">Mentions légales</h1>
+  <h2>Éditeur du site</h2>
+  <p><strong>AZ Consulting</strong>, société par actions simplifiée unipersonnelle au capital de 70 €, édite cette vitrine sous le nom Shinybox. Le siège social est situé au 101 rue Victor Hugo, 92300 Levallois-Perret, France.</p>
+  <p>RCS Nanterre 933 009 342 · SIRET 933 009 342 00017 · TVA intracommunautaire FR15 933 009 342.</p>
+  <p>Directeur de la publication&nbsp;: Akim Zeboudj. Pour joindre Shinybox, écrivez à <a data-email-public href="mailto:info@shinybox.fr">info@shinybox.fr</a> ou appelez le <a data-tel-public href="tel:+33629211905">06 29 21 19 05</a>.</p>
+  <h2>Hébergement</h2><p id="identite-hebergeur">Version de préparation. L’identité, l’adresse et le téléphone de l’hébergeur seront renseignés au choix de l’hébergement.</p>
+  <h2>Médiation de la consommation</h2><p id="identite-mediateur">Version de préparation. Le dispositif de médiation est à mettre en place. Le nom, l’adresse postale et le site du médiateur seront indiqués ici après adhésion effective.</p>
+  <h2>Marques et visuels</h2><p>Les marques et logos des organismes cités appartiennent à leurs titulaires. Le logo de la Police nationale est attribué au ministère de l’Intérieur et reproduit sans modification, sous <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="external">licence CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Police_Nationale_(France).svg" rel="external">Source du visuel</a>.</p>
+ </article>
+ <article id="politique-de-confidentialite" hidden>
+  <h1 tabindex="-1">Politique de confidentialité</h1>
+  <h2>Qui traite votre demande&nbsp;?</h2><p>AZ Consulting, éditeur de Shinybox, est responsable du traitement des demandes reçues par cette vitrine. Son adresse est 101 rue Victor Hugo, 92300 Levallois-Perret. Notre contact pour vos données est <a data-email-public href="mailto:info@shinybox.fr">info@shinybox.fr</a>.</p>
+  <h2>Les informations que vous confiez</h2><p>Nous utilisons votre prénom, votre nom, votre e-mail, le type et la date de l’évènement, ainsi que le nombre de participants pour vérifier la disponibilité et établir un devis. Le formulaire demande ces renseignements pour préparer votre demande. Le téléphone est facultatif et nous permet de vous rappeler. Par message libre, vous choisissez les renseignements complémentaires utiles.</p>
+  <h2>À quelles fins&nbsp;?</h2><p>Pour un particulier, préparer le devis relève des démarches précontractuelles que vous demandez. Lorsque vous acceptez une offre, nous utilisons les informations nécessaires à son exécution. Si vous représentez un organisme, nous traitons vos coordonnées professionnelles pour répondre à sa demande, au titre de notre intérêt légitime à gérer ces échanges. La tenue des pièces comptables relève d’une obligation légale.</p>
+  <h2>Transmission et destinataires</h2><p>La saisie reste dans la page jusqu’au choix d’un canal. Pour l’e-mail, le site prépare un brouillon à envoyer depuis votre messagerie. Pour WhatsApp ou Google Forms, poursuivre vers le service peut déjà lui transmettre les informations préremplies. Vous confirmez ensuite l’envoi dans le service choisi. L’équipe chargée de votre demande et les prestataires techniques concernés peuvent traiter les données nécessaires.</p>
+  <p>Ces fournisseurs peuvent traiter certaines données hors de l’Espace économique européen, selon leurs services et les garanties qu’ils décrivent. Vous pouvez consulter la <a href="https://www.whatsapp.com/legal/privacy-policy-eea" rel="external">politique de WhatsApp</a> et la <a href="https://policies.google.com/privacy?hl=fr" rel="external">politique de Google</a>. Le QR de contact contient uniquement les coordonnées publiques de Shinybox.</p>
+  <h2>Durée de conservation</h2><p>Pour un devis sans suite, nous prévoyons une conservation de douze mois après le dernier échange, puis une suppression, sauf litige en cours ou nécessité légale particulière. Pour une prestation confirmée, le dossier sert au suivi de l’évènement. Les justificatifs contractuels restent archivés pendant les délais de prescription applicables et les pièces comptables pendant dix ans à compter de la clôture de l’exercice concerné.</p>
+  <h2>Exercer vos droits</h2><p>Vous pouvez nous demander l’accès, la rectification, l’effacement ou la limitation du traitement de vos données, ainsi que leur portabilité dans les cas prévus. Vous pouvez vous opposer, pour des raisons tenant à votre situation, aux traitements fondés sur notre intérêt légitime. Écrivez à <a data-email-public href="mailto:info@shinybox.fr">info@shinybox.fr</a> ou à notre adresse postale. Si vous estimez que vos droits ne sont pas respectés, vous pouvez <a href="https://www.cnil.fr/fr/plaintes" rel="external">adresser une réclamation à la CNIL</a>.</p>
+ </article>
+ <p class="retour-vitrine"><a href="#accueil">Revenir à l’accueil</a></p>
+</main>
+
+<footer>
+ <a class="haut" href="#accueil" aria-label="Retour en haut de la page"></a>
+ <p>Contactez-nous pour toute question&nbsp;: <a data-email-public class="email-public" href="mailto:info@shinybox.fr">info@shinybox.fr</a></p>
+ <div class="pied-liens"><a href="#termes-et-conditions">Termes et conditions</a><a href="#politique-de-cookies">Politique de cookies</a><a href="#mentions-legales">Mentions légales</a><a href="#politique-de-confidentialite">Politique de confidentialité</a><span>© 2023 par Shinybox ®</span></div>
+</footer>
+<button type="button" id="contact-flottant" aria-haspopup="dialog" aria-expanded="false" aria-controls="contact-fenetre"><svg aria-hidden="true"><use href="#bulle"/></svg><span>Contactez-nous</span></button>
+<section id="contact-fenetre" role="dialog" aria-labelledby="contact-titre" hidden>
+ <header><div><h2 id="contact-titre">Shinybox</h2><p><i aria-hidden="true"></i> Nous vous répondrons dès que possible.</p></div><button type="button" id="fermer-contact" aria-label="Fermer la fenêtre de contact">×</button></header>
+ <div class="conversation"><div class="carte-whatsapp" id="carte-whatsapp" hidden><p>Nous sommes disponibles sur WhatsApp du lundi au vendredi de 9 h à 18 h. N’hésitez pas à nous contacter.</p><a id="ouvrir-whatsapp" href="https://wa.me/33629211905" target="_blank" rel="noopener noreferrer">Ouvrir WhatsApp <span aria-hidden="true">↗</span></a></div><p id="aide-contact" role="status" hidden></p></div>
+ <div class="composition">
+  <form id="message-form"><label class="sr" for="message">Rédigez votre message</label><input id="message" placeholder="Rédigez votre message..." maxlength="1000" required autocomplete="off">
+   <button id="emoji" type="button" aria-label="Insérer un sourire"><svg><use href="#sourire"/></svg></button><button id="piece" type="button" aria-label="Joindre un fichier depuis votre messagerie"><svg><use href="#joindre"/></svg></button><button id="envoi-message" type="submit" aria-label="Continuer l’envoi" hidden>➤</button>
+  </form>
+  <div class="canaux"><button type="button" id="canal-email" aria-label="Écrire un e-mail" aria-pressed="true" title="Écrire un e-mail"><svg><use href="#bulle"/></svg></button><button type="button" id="canal-whatsapp" aria-label="Afficher le contact WhatsApp" aria-pressed="false" title="Ouvrir WhatsApp"><svg><use href="#wapp"/></svg></button></div>
+ </div>
+</section>
+
+</body></html>

@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Shinybox;;;;
+FN:Shinybox
+ORG:Shinybox
+TITLE:Location de photobooth
+TEL;TYPE=WORK,CELL:+33629211905
+EMAIL;TYPE=INTERNET,WORK:info@shinybox.fr
+URL:https://www.shinybox.fr/
+NOTE:Location de photobooth à Paris et en Île-de-France pour vos évènem
+ ents.
+END:VCARD
