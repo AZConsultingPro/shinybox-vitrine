@@ -1,10 +1,11 @@
 // Coordonnées de la carte de visite et des boutons publics du site.
 window.SHINYBOX = {
-  email: "info@shinybox.fr",
+  email: "shinybox92@gmail.com",
   whatsapp: "33629211905",
   sitePublic: "https://www.shinybox.fr/",
 
   // Lien de réponse Google Forms. Les identifiants entry.* activent le préremplissage.
+  cleFormulaireWeb3: "",
   formulaireGoogle: "",
   champsGoogle: { prenom: "", nom: "", email: "", telephone: "", type: "", date: "", lieu: "", participants: "", forfait: "", animateurs: "" },
 

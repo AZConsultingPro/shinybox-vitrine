@@ -11,10 +11,10 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/icone.png" type="image/png">
   <link rel="stylesheet" href="style.css?v=reservation-2">
-  <script src="reglages.js" defer></script>
+  <script src="reglages.js?v=devis-direct-1" defer></script>
   <script src="assets/qrcode.js" defer></script>
   <script src="fiche-contact.js" defer></script>
-  <script src="site.js?v=reservation-2" defer></script>
+  <script src="site.js?v=devis-direct-1" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -102,6 +102,7 @@
  <section class="reservation" id="reservation" aria-labelledby="reservation-titre">
   <h2 id="reservation-titre">Réservez votre <span class="signature"><img src="assets/signature.webp" alt="Shinybox"><sup>®</sup></span></h2>
   <form id="demande">
+   <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
    <div class="noms"><label>Prénom *<input name="prenom" autocomplete="given-name" required maxlength="80"></label><label>Nom de famille *<input name="nom" autocomplete="family-name" required maxlength="100"></label></div>
    <label>E-mail *<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
    <label>Téléphone <span class="optional">(facultatif)</span><input name="telephone" type="tel" autocomplete="tel" inputmode="tel" maxlength="36"></label>
@@ -119,7 +120,7 @@
   </form>
   <div id="form-externe" hidden><a class="envoyer" target="_blank" rel="noopener">Ouvrir le formulaire de réservation</a></div>
   <div id="suite-demande" class="suite" role="status" hidden><p></p><a class="alternative" href="#">Continuer sur WhatsApp</a></div>
-  <noscript>Pour réserver, écrivez à <a href="mailto:info@shinybox.fr">info@shinybox.fr</a>.</noscript>
+  <noscript>Pour réserver, écrivez à <a href="mailto:shinybox92@gmail.com">shinybox92@gmail.com</a>.</noscript>
  </section>
  <section class="carte-contact" aria-labelledby="fiche-titre">
   <img id="qr-contact" width="248" height="248" src="assets/Shinybox_QR_contact.png" alt="QR code pour enregistrer la fiche contact Shinybox">
@@ -143,7 +144,7 @@
   <h2>Préparer ou modifier votre évènement</h2>
   <p>Indiquez-nous les conditions d’accès et les contraintes du lieu pour organiser la livraison, l’installation et la reprise de la borne. Si vous souhaitez reporter, modifier ou annuler la prestation, contactez-nous dès que possible en rappelant la référence du devis. Les conditions acceptées pour votre prestation et les droits que vous accorde la loi s’appliquent.</p>
   <h2>Poser une question ou faire une réclamation</h2>
-  <p>Écrivez à <a data-email-public href="mailto:info@shinybox.fr">info@shinybox.fr</a> en indiquant votre nom, la date de l’évènement, la référence du devis si vous l’avez et la réponse attendue. Vous pouvez aussi écrire à AZ Consulting, 101 rue Victor Hugo, 92300 Levallois-Perret.</p>
+  <p>Écrivez à <a data-email-public href="mailto:shinybox92@gmail.com">shinybox92@gmail.com</a> en indiquant votre nom, la date de l’évènement, la référence du devis si vous l’avez et la réponse attendue. Vous pouvez aussi écrire à AZ Consulting, 101 rue Victor Hugo, 92300 Levallois-Perret.</p>
   <p>Si vous avez réservé à titre personnel et qu’une réclamation écrite reste sans solution, vous pouvez recourir gratuitement à la médiation de la consommation. Les coordonnées de l’organisme compétent figurent dans la rubrique <a href="#mentions-legales">Mentions légales</a> dès la mise en place de la convention.</p>
  </article>
  <article id="politique-de-cookies" hidden>
@@ -160,27 +161,27 @@
   <h2>Éditeur du site</h2>
   <p><strong>AZ Consulting</strong>, société par actions simplifiée unipersonnelle au capital de 70 €, édite cette vitrine sous le nom Shinybox. Le siège social est situé au 101 rue Victor Hugo, 92300 Levallois-Perret, France.</p>
   <p>RCS Nanterre 933 009 342 · SIRET 933 009 342 00017 · TVA intracommunautaire FR15 933 009 342.</p>
-  <p>Directeur de la publication&nbsp;: Akim Zeboudj. Pour joindre Shinybox, écrivez à <a data-email-public href="mailto:info@shinybox.fr">info@shinybox.fr</a> ou appelez le <a data-tel-public href="tel:+33629211905">06 29 21 19 05</a>.</p>
+  <p>Directeur de la publication&nbsp;: Akim Zeboudj. Pour joindre Shinybox, écrivez à <a data-email-public href="mailto:shinybox92@gmail.com">shinybox92@gmail.com</a> ou appelez le <a data-tel-public href="tel:+33629211905">06 29 21 19 05</a>.</p>
   <h2>Hébergement</h2><p id="identite-hebergeur">Version de préparation. L’identité, l’adresse et le téléphone de l’hébergeur seront renseignés au choix de l’hébergement.</p>
   <h2>Médiation de la consommation</h2><p id="identite-mediateur">Version de préparation. Le dispositif de médiation est à mettre en place. Le nom, l’adresse postale et le site du médiateur seront indiqués ici après adhésion effective.</p>
   <h2>Marques et visuels</h2><p>Les marques et logos des organismes cités appartiennent à leurs titulaires. Le logo de la Police nationale est attribué au ministère de l’Intérieur et reproduit sans modification, sous <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="external">licence CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Police_Nationale_(France).svg" rel="external">Source du visuel</a>.</p>
  </article>
  <article id="politique-de-confidentialite" hidden>
   <h1 tabindex="-1">Politique de confidentialité</h1>
-  <h2>Qui traite votre demande&nbsp;?</h2><p>AZ Consulting, éditeur de Shinybox, est responsable du traitement des demandes reçues par cette vitrine. Son adresse est 101 rue Victor Hugo, 92300 Levallois-Perret. Notre contact pour vos données est <a data-email-public href="mailto:info@shinybox.fr">info@shinybox.fr</a>.</p>
+  <h2>Qui traite votre demande&nbsp;?</h2><p>AZ Consulting, éditeur de Shinybox, est responsable du traitement des demandes reçues par cette vitrine. Son adresse est 101 rue Victor Hugo, 92300 Levallois-Perret. Notre contact pour vos données est <a data-email-public href="mailto:shinybox92@gmail.com">shinybox92@gmail.com</a>.</p>
   <h2>Les informations que vous confiez</h2><p>Nous utilisons votre prénom, votre nom, votre e-mail, le type, la date et le lieu de l’évènement, le nombre de participants, le forfait d’impression et le nombre d’animateurs souhaité pour vérifier la disponibilité et établir un devis. Le formulaire demande ces renseignements pour préparer votre demande. Le téléphone est facultatif et nous permet de vous rappeler. Par message libre, vous choisissez les renseignements complémentaires utiles.</p>
   <h2>À quelles fins&nbsp;?</h2><p>Pour un particulier, préparer le devis relève des démarches précontractuelles que vous demandez. Lorsque vous acceptez une offre, nous utilisons les informations nécessaires à son exécution. Si vous représentez un organisme, nous traitons vos coordonnées professionnelles pour répondre à sa demande, au titre de notre intérêt légitime à gérer ces échanges. La tenue des pièces comptables relève d’une obligation légale.</p>
-  <h2>Transmission et destinataires</h2><p>La saisie reste dans la page jusqu’au choix d’un canal. Pour l’e-mail, le site prépare un brouillon à envoyer depuis votre messagerie. Pour WhatsApp ou Google Forms, poursuivre vers le service peut déjà lui transmettre les informations préremplies. Vous confirmez ensuite l’envoi dans le service choisi. L’équipe chargée de votre demande et les prestataires techniques concernés peuvent traiter les données nécessaires.</p>
+  <h2>Transmission et destinataires</h2><p>La saisie reste dans la page jusqu’au choix d’un canal. Pour un devis envoyé directement depuis le site, Web3Forms transmet les renseignements du formulaire à l’équipe Shinybox par e-mail. Si vous choisissez l’ouverture de votre messagerie, le site y prépare un brouillon. Pour WhatsApp ou Google Forms, poursuivre vers le service peut déjà lui transmettre les informations préremplies. Vous confirmez ensuite l’envoi dans le service choisi. L’équipe chargée de votre demande et les prestataires techniques concernés peuvent traiter les données nécessaires.</p>
   <p>Ces fournisseurs peuvent traiter certaines données hors de l’Espace économique européen, selon leurs services et les garanties qu’ils décrivent. Vous pouvez consulter la <a href="https://www.whatsapp.com/legal/privacy-policy-eea" rel="external">politique de WhatsApp</a> et la <a href="https://policies.google.com/privacy?hl=fr" rel="external">politique de Google</a>. Le QR de contact contient uniquement les coordonnées publiques de Shinybox.</p>
   <h2>Durée de conservation</h2><p>Pour un devis sans suite, nous prévoyons une conservation de douze mois après le dernier échange, puis une suppression, sauf litige en cours ou nécessité légale particulière. Pour une prestation confirmée, le dossier sert au suivi de l’évènement. Les justificatifs contractuels restent archivés pendant les délais de prescription applicables et les pièces comptables pendant dix ans à compter de la clôture de l’exercice concerné.</p>
-  <h2>Exercer vos droits</h2><p>Vous pouvez nous demander l’accès, la rectification, l’effacement ou la limitation du traitement de vos données, ainsi que leur portabilité dans les cas prévus. Vous pouvez vous opposer, pour des raisons tenant à votre situation, aux traitements fondés sur notre intérêt légitime. Écrivez à <a data-email-public href="mailto:info@shinybox.fr">info@shinybox.fr</a> ou à notre adresse postale. Si vous estimez que vos droits ne sont pas respectés, vous pouvez <a href="https://www.cnil.fr/fr/plaintes" rel="external">adresser une réclamation à la CNIL</a>.</p>
+  <h2>Exercer vos droits</h2><p>Vous pouvez nous demander l’accès, la rectification, l’effacement ou la limitation du traitement de vos données, ainsi que leur portabilité dans les cas prévus. Vous pouvez vous opposer, pour des raisons tenant à votre situation, aux traitements fondés sur notre intérêt légitime. Écrivez à <a data-email-public href="mailto:shinybox92@gmail.com">shinybox92@gmail.com</a> ou à notre adresse postale. Si vous estimez que vos droits ne sont pas respectés, vous pouvez <a href="https://www.cnil.fr/fr/plaintes" rel="external">adresser une réclamation à la CNIL</a>.</p>
  </article>
  <p class="retour-vitrine"><a href="#accueil">Revenir à l’accueil</a></p>
 </main>
 
 <footer>
  <a class="haut" href="#accueil" aria-label="Retour en haut de la page"></a>
- <p>Contactez-nous pour toute question&nbsp;: <a data-email-public class="email-public" href="mailto:info@shinybox.fr">info@shinybox.fr</a></p>
+ <p>Une question sur votre évènement ? Écrivez-nous à <a data-email-public class="email-public" href="mailto:shinybox92@gmail.com">shinybox92@gmail.com</a></p>
  <div class="pied-liens"><a href="#termes-et-conditions">Termes et conditions</a><a href="#politique-de-cookies">Politique de cookies</a><a href="#mentions-legales">Mentions légales</a><a href="#politique-de-confidentialite">Politique de confidentialité</a><span>© 2023 par Shinybox ®</span></div>
 </footer>
 <button type="button" id="contact-flottant" aria-haspopup="dialog" aria-expanded="false" aria-controls="contact-fenetre"><svg aria-hidden="true"><use href="#bulle"/></svg><span>Contactez-nous</span></button>

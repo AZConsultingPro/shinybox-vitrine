@@ -126,6 +126,8 @@
     external.hidden = false;
     external.querySelector("a").href = googleForm.href;
   }
+  const directKey = String(config.cleFormulaireWeb3 || "").trim();
+  const primary = byId("devis-principal");
   const countFields = ["participants", "animateurs"];
   for (const name of countFields) {
     const select = form.elements[name];
@@ -144,14 +146,17 @@
   if (usePrefill) {
     byId("devis-principal").textContent = "Continuer dans Google Forms";
     byId("confirmation-canal").textContent = "Relisez et envoyez votre demande dans Google Forms.";
+  } else if (directKey) {
+    primary.textContent = "Envoyer ma demande";
+    byId("confirmation-canal").textContent = "Votre demande de devis sera envoyée directement à Shinybox. Vous pouvez aussi choisir WhatsApp.";
   } else if (!email && hasWhatsapp) {
     byId("devis-principal").textContent = "Ouvrir WhatsApp";
   }
   const feedback = byId("suite-demande");
   form.addEventListener("input", () => { feedback.hidden = true; });
-  form.addEventListener("submit", event => {
+  form.addEventListener("submit", async event => {
     event.preventDefault();
-    if (!form.reportValidity()) return;
+    if (primary.disabled || !form.reportValidity()) return;
     const values = new FormData(form);
     for (const name of countFields) {
       if (values.get(name) === "autre") values.set(name, values.get(name + "Exact"));
@@ -180,6 +185,39 @@
       }
       nextUrl = url.href;
       info = "Relisez votre demande dans Google Forms, puis validez l’envoi.";
+    } else if (directKey && !viaWhatsapp) {
+      if (values.get("botcheck")) return;
+      primary.disabled = true;
+      primary.textContent = "Envoi en cours…";
+      byId("devis-whatsapp").disabled = true;
+      feedback.hidden = false;
+      feedback.querySelector("p").textContent = "Transmission de votre demande…";
+      feedback.querySelector("a").hidden = true;
+      try {
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {"Content-Type": "application/json", "Accept": "application/json"},
+          body: JSON.stringify({
+            access_key: directKey,
+            subject: "Nouvelle demande de devis Shinybox",
+            from_name: "Site Shinybox",
+            email: values.get("email"),
+            name: [values.get("prenom"), values.get("nom")].join(" "),
+            message
+          })
+        });
+        const result = await response.json();
+        if (!response.ok || result.success !== true) throw new Error("Envoi non confirmé");
+        info = "Merci ! Votre demande de devis a bien été envoyée à Shinybox. Notre équipe vous recontactera.";
+        form.reset();
+        for (const name of countFields) form.elements[name].dispatchEvent(new Event("change"));
+      } catch {
+        info = "L’envoi n’a pas pu être confirmé. Vos réponses sont conservées. Vous pouvez réessayer ou choisir WhatsApp.";
+      } finally {
+        primary.disabled = false;
+        primary.textContent = "Envoyer ma demande";
+        byId("devis-whatsapp").disabled = false;
+      }
     } else if (email && !viaWhatsapp) {
       nextUrl = mailLink(message, "Demande de réservation Shinybox");
       info = "Confirmez l’envoi du brouillon dans votre messagerie.";
@@ -192,7 +230,7 @@
     feedback.hidden = false;
     feedback.querySelector("p").textContent = info;
     const alternative = feedback.querySelector("a");
-    alternative.hidden = !hasWhatsapp || !email || Boolean(usePrefill) || viaWhatsapp;
+    alternative.hidden = !hasWhatsapp || !email || Boolean(usePrefill) || viaWhatsapp || Boolean(directKey);
     if (!alternative.hidden) {
       alternative.href = whatsappLink(message);
       alternative.target = "_blank";
