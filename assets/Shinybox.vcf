@@ -1,12 +1,10 @@
 BEGIN:VCARD
 VERSION:3.0
-N:Shinybox;;;;
-FN:Shinybox
-ORG:Shinybox
-TITLE:Location de photobooth
+N:ShinyBox;;;;
+FN:ShinyBox
+ORG:ShinyBox
+TITLE:Location de photobooth événementiel
 TEL;TYPE=WORK,CELL:+33629211905
 EMAIL;TYPE=INTERNET,WORK:shinybox92@gmail.com
-URL:https://www.shinybox.fr/
-NOTE:Location de photobooth à Paris et en Île-de-France pour vos évènem
- ents.
+URL:https://azconsultingpro.github.io/shinybox-vitrine/#acces-devis
 END:VCARD

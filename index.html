@@ -10,10 +10,10 @@
   <link rel="canonical" href="https://www.shinybox.fr/">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/icone.png" type="image/png">
-  <link rel="stylesheet" href="style.css?v=reservation-2">
+  <link rel="stylesheet" href="style.css?v=contact-evenement-1">
   <script src="reglages.js?v=devis-direct-1" defer></script>
   <script src="assets/qrcode.js" defer></script>
-  <script src="fiche-contact.js" defer></script>
+  <script src="fiche-contact.js?v=contact-evenement-1" defer></script>
   <script src="site.js?v=devis-direct-1" defer></script>
 </head>
 <body>
@@ -101,6 +101,11 @@
  </section>
  <section class="reservation" id="reservation" aria-labelledby="reservation-titre">
   <h2 id="reservation-titre">Réservez votre <span class="signature"><img src="assets/signature.webp" alt="Shinybox"><sup>®</sup></span></h2>
+  <nav class="choix-reservation" aria-label="Contact et devis">
+   <a class="envoyer" href="assets/Shinybox.vcf" download="ShinyBox.vcf">Enregistrer le contact ShinyBox</a>
+   <a class="envoyer" href="#acces-devis">Réserver / Demander un devis</a>
+  </nav>
+  <div id="acces-devis"></div>
   <form id="demande">
    <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
    <div class="noms"><label>Prénom *<input name="prenom" autocomplete="given-name" required maxlength="80"></label><label>Nom de famille *<input name="nom" autocomplete="family-name" required maxlength="100"></label></div>

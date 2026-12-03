@@ -3,10 +3,11 @@ function ficheShinybox(config) {
   const phone = String(config.whatsapp || "").replace(/\D/g, "");
   const email = String(config.email || "").split(",")[0].trim();
   const escape = value => value.replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/([;,])/g, "\\$1");
-  const web = /^https?:\/\//i.test(config.sitePublic || "") ? config.sitePublic.replace(/[\r\n]/g, "") : "";
+  const publicSite = /^https?:\/\//i.test(config.sitePublic || "") ? config.sitePublic.replace(/[\r\n]/g, "") : "";
+  const web = /^https?:$/.test(location.protocol) ? new URL("#acces-devis", location.href).href : (publicSite ? publicSite + "#acces-devis" : "");
   const lines = [
-    "BEGIN:VCARD", "VERSION:3.0", "N:Shinybox;;;;", "FN:Shinybox", "ORG:Shinybox",
-    "TITLE:Location de photobooth",
+    "BEGIN:VCARD", "VERSION:3.0", "N:ShinyBox;;;;", "FN:ShinyBox", "ORG:ShinyBox",
+    "TITLE:Location de photobooth événementiel",
     phone && "TEL;TYPE=WORK,CELL:+" + phone,
     email && "EMAIL;TYPE=INTERNET,WORK:" + escape(email),
     web && "URL:" + web,

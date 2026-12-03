@@ -250,3 +250,8 @@ footer p a{text-decoration:none}
 .hero-invite a{min-height:44px;display:inline-flex;align-items:center;border-radius:6px;box-shadow:0 3px 10px #43004c45}
 .envois-devis{display:flex;flex-wrap:wrap;gap:12px}
 #devis-whatsapp{background:white;color:var(--violet);border:2px solid currentColor}
+
+.choix-reservation{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:10px;margin:0 0 24px}
+.choix-reservation .envoyer{width:100%;min-width:0;justify-self:stretch;text-align:center;padding:12px;font-size:16px}
+.choix-reservation a:first-child{color:var(--violet);background:white;box-shadow:inset 0 0 0 1px var(--violet)}
+#reservation,#acces-devis{scroll-margin-top:12px}
